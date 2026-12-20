@@ -8,8 +8,77 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>Welcome to SolveSphere</h1>
-    <p>Every Problem Deserves a Solution.</p>
+    
+<body>
+    <!-- Loading Screen -->
+<div id="loader">
+    <div class="loader-content">
+        <div class="loader-logo">S</div>
+        <h2>SolveSphere</h2>
+        <p>Every Problem Deserves a Solution.</p>
+        
+    </div>
+</div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">
+    <span class="logo-icon">S</span>
+    <span>SolveSphere</span>
+</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">Explore Problems</a>
+            <a href="#">Submit a Problem</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="#" class="login-btn">Login</a>
+            <a href="#" class="register-btn">Register</a>
+        </div>
+
+    </nav>
+
+    
+<!-- Hero Section -->
+<section class="hero">
+
+    <h1>Every Problem Deserves a Solution.</h1>
+
+    <p>
+        Report real-world problems, connect with people,
+        and work together to build meaningful solutions
+        for a better India.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#" class="explore-btn">Explore Problems</a>
+        <a href="#" class="report-btn">Report a Problem</a>
+    </div>
+
+</section>
+
+
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<!-- Footer Section -->
+<footer class="footer">
+
+    <div class="footer-content">
+        <h3>SolveSphere</h3>
+        <p>Every Problem Deserves a Solution.</p>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 SolveSphere. All rights reserved.</p>
+    </div>
+
+</footer>
+
+
+</body>
+
 </body>
 </html>

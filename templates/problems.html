@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Problems | SolveSphere</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <section class="problems-page">
+
+        <!-- Navigation Bar -->
+<nav class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">S</span>
+        <span>SolveSphere</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/problems">Explore Problems</a>
+    </div>
+
+</nav>
+
+        <h1>Explore Problems</h1>
+
+        <p>
+            Discover real-world challenges reported by people
+            across India and help build meaningful solutions.
+        </p>
+
+        <div class="search-container">
+    <input
+        type="text"
+        id="problemSearch"
+        placeholder="Search for problems..."
+    >
+
+    <button type="button">Search</button>
+    <button type="button" id="clearSearch">Clear</button>
+</div>
+
+    </section>
+    <!-- Reported Problems Section -->
+<section class="reported-problems">
+
+    <h2>Recently Reported Problems</h2>
+
+    <p>Explore challenges reported by citizens across India.</p>
+
+    <!-- Sample Problem Card -->
+<div class="problem-card">
+
+    <span class="problem-category">Roads and Infrastructure</span>
+
+    <h3>Damaged Road in Residential Area</h3>
+
+    <p>
+        The road in our residential area has several potholes,
+        making daily travel difficult and unsafe.
+    </p>
+
+    <div class="problem-details">
+        <span>Nagpur, Maharashtra</span>
+        <span class="problem-status">Submitted</span>
+    </div>
+
+</div>
+
+<p id="noResults" style="display: none; text-align: center; color: #64748b; margin-top: 25px;">
+    No problems found. Try another search.
+</p>
+
+</section>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

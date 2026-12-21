@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Problem | SolveSphere</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+   
+
+
+ 
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">S</span>
+            <span>SolveSphere</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/problems">Explore Problems</a>
+        </div>
+    </nav>
+
+    <!-- Report Problem Section -->
+    <section class="problems-page">
+        <h1>Report a Problem</h1>
+
+        <p>
+            Help make your community better by reporting
+            real-world problems around you.
+        </p>
+
+    </section>
+
+    <!-- Problem Submission Form -->
+<section class="report-form-section">
+
+    <form id="reportForm" action="/report" method="POST" enctype="multipart/form-data">
+
+        <label for="problemTitle">Problem Title</label>
+
+        <input
+            type="text"
+            id="problemTitle"
+            name="problemTitle"
+            placeholder="Enter the problem title"
+            required
+        >
+        <label for="problemCategory">Problem Category</label>
+
+<select id="problemCategory" name="problemCategory" required>
+
+    <option value="">Select a category</option>
+    <option value="Waste Management">Waste Management</option>
+    <option value="Water and Sanitation">Water and Sanitation</option>
+    <option value="Roads and Infrastructure">Roads and Infrastructure</option>
+    <option value="Electricity and Streetlights">Electricity and Streetlights</option>
+    <option value="Education">Education</option>
+    <option value="Healthcare">Healthcare</option>
+    <option value="Public Transport">Public Transport</option>
+    <option value="Environment">Environment</option>
+    <option value="Public Accessibility and Safety">Public Accessibility and Safety</option>
+    <option value="Other">Other</option>
+
+</select>
+<label for="problemDescription">Problem Description</label>
+
+<textarea
+    id="problemDescription"
+    name="problemDescription"
+    rows="5"
+    placeholder="Describe the problem in detail..."
+    required
+></textarea>
+
+<label for="state">State</label>
+
+<input
+    type="text"
+    id="state"
+    name="state"
+    list="states"
+    placeholder="Start typing your state..."
+    autocomplete="off"
+    required
+>
+
+<datalist id="states">
+    <option value="Andhra Pradesh">
+    <option value="Arunachal Pradesh">
+    <option value="Assam">
+    <option value="Bihar">
+    <option value="Chhattisgarh">
+    <option value="Goa">
+    <option value="Gujarat">
+    <option value="Haryana">
+    <option value="Himachal Pradesh">
+    <option value="Jharkhand">
+    <option value="Karnataka">
+    <option value="Kerala">
+    <option value="Madhya Pradesh">
+    <option value="Maharashtra">
+    <option value="Manipur">
+    <option value="Meghalaya">
+    <option value="Mizoram">
+    <option value="Nagaland">
+    <option value="Odisha">
+    <option value="Punjab">
+    <option value="Rajasthan">
+    <option value="Sikkim">
+    <option value="Tamil Nadu">
+    <option value="Telangana">
+    <option value="Tripura">
+    <option value="Uttar Pradesh">
+    <option value="Uttarakhand">
+    <option value="West Bengal">
+    <option value="Andaman and Nicobar Islands">
+    <option value="Chandigarh">
+    <option value="Dadra and Nagar Haveli and Daman and Diu">
+    <option value="Delhi">
+    <option value="Jammu and Kashmir">
+    <option value="Ladakh">
+    <option value="Lakshadweep">
+    <option value="Puducherry">
+</datalist>
+
+<label for="district">District</label>
+
+<input
+    type="text"
+    id="district"
+    name="district"
+    list="districts"
+    placeholder="Select your state first..."
+    autocomplete="off"
+    required
+>
+
+<datalist id="districts"></datalist>
+
+<label for="city">City / Village</label>
+
+<input
+    type="text"
+    id="city"
+    name="city"
+    list="cities"
+    placeholder="Select your district first..."
+    autocomplete="off"
+    required
+>
+
+<datalist id="cities"></datalist>
+
+<h3 class="address-heading">Detailed Address</h3>
+
+<p class="address-description">
+    Add nearby address details to help identify where the problem exists.
+</p>
+
+<input
+    type="text"
+    id="buildingName"
+    name="buildingName"
+    placeholder="Enter house, building or shop name"
+    required
+>
+
+<label for="locality">Street / Area / Locality </label>
+
+<input
+    type="text"
+    id="locality"
+    name="locality"
+    placeholder="Enter street, area or locality"
+    required
+>
+
+<label for="landmark">Nearby Landmark </label>
+
+<input
+    type="text"
+    id="landmark"
+    name="landmark"
+    placeholder="e.g. Near City Mall, Opposite Bus Stand"
+    required
+>
+
+<label for="pincode">PIN Code</label>
+
+<input
+    type="text"
+    id="pincode"
+    name="pincode"
+    placeholder="Enter 6-digit PIN code"
+    maxlength="6"
+    pattern="[0-9]{6}"
+    inputmode="numeric"
+    required
+>
+
+
+
+<input
+    type="file"
+    id="problemImage"
+    name="problemImage"
+    accept="image/png, image/jpeg, image/webp"
+>
+<button type="submit" class="report-submit-btn">
+    Submit Problem
+</button>
+
+    </form>
+
+</section>
+
+
+<!-- SolveSphere JavaScript -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

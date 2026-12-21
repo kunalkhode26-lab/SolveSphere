@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 local_config.py
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal

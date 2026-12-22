@@ -146,6 +146,20 @@
 
 <datalist id="districts"></datalist>
 
+<label for="taluka">Taluka / Sub-district</label>
+
+<input
+    type="text"
+    id="taluka"
+    name="taluka"
+    list="talukas"
+    placeholder="Select your district first..."
+    autocomplete="off"
+    required
+>
+
+<datalist id="talukas"></datalist>
+
 <label for="city">City / Village</label>
 
 <input
@@ -194,6 +208,17 @@
     required
 >
 
+
+<label for="urgency">Problem Urgency</label>
+
+<select id="urgency" name="urgency" required>
+    <option value="">Select urgency</option>
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+    <option value="Critical">Critical</option>
+</select>
+
 <label for="pincode">PIN Code</label>
 
 <input
@@ -208,12 +233,13 @@
 >
 
 
-
+<label for="problemImage">Upload Image</label>
 <input
     type="file"
     id="problemImage"
     name="problemImage"
     accept="image/png, image/jpeg, image/webp"
+    required
 >
 <button type="submit" class="report-submit-btn">
     Submit Problem

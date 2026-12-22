@@ -6,3 +6,5 @@ local_config.py
 *.db
 *.db-shm
 *.db-wal
+# Uploaded user photographs
+uploads/

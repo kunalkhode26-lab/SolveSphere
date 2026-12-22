@@ -8,7 +8,6 @@ def get_db_connection():
 
 def init_db():
     connection = get_db_connection()
-
     connection.execute("""
         CREATE TABLE IF NOT EXISTS problems (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -17,7 +16,6 @@ def init_db():
             description TEXT NOT NULL
         )
     """)
-
     # Add new columns without deleting existing data
     existing_columns = {
         row["name"]
@@ -62,3 +60,45 @@ def check_db():
         print(table["name"])
 
     connection.close()
+
+
+from datetime import datetime
+
+
+def save_problem(data, image_filename=None):
+    connection = get_db_connection()
+
+    try:
+        connection.execute("""
+            INSERT INTO problems (
+                title, category, description, state, district, taluka,
+                city, building_name, locality, landmark, pincode, urgency,
+                image_filename, status, created_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            data["problemTitle"],
+            data["problemCategory"],
+            data["problemDescription"],
+            data["state"],
+            data["district"],
+            data["taluka"],
+            data["city"],
+            data["buildingName"],
+            data["locality"],
+            data["landmark"],
+            data["pincode"],
+            data["urgency"],
+            image_filename,
+            "Submitted",
+            datetime.now().isoformat(timespec="seconds")
+        ))
+
+        connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()

@@ -5,6 +5,18 @@ def get_db_connection():
     connection = sqlite3.connect("solvesphere.db")
     connection.row_factory = sqlite3.Row
     return connection
+def get_all_problems():
+    connection = get_db_connection()
+
+    try:
+        problems = connection.execute(
+            "SELECT * FROM problems ORDER BY id DESC"
+        ).fetchall()
+
+        return problems
+
+    finally:
+        connection.close()
 
 def init_db():
     connection = get_db_connection()

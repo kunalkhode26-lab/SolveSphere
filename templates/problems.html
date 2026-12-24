@@ -54,25 +54,33 @@
     <h2>Recently Reported Problems</h2>
 
     <p>Explore challenges reported by citizens across India.</p>
+    {% for problem in problems %}
 
-    <!-- Sample Problem Card -->
 <div class="problem-card">
 
-    <span class="problem-category">Roads and Infrastructure</span>
+    <span class="problem-category">
+        {{ problem.category }}
+    </span>
 
-    <h3>Damaged Road in Residential Area</h3>
+    <h3>{{ problem.title }}</h3>
 
-    <p>
-        The road in our residential area has several potholes,
-        making daily travel difficult and unsafe.
-    </p>
+    <p>{{ problem.description }}</p>
 
     <div class="problem-details">
-        <span>Nagpur, Maharashtra</span>
-        <span class="problem-status">Submitted</span>
+        <span>{{ problem.city }}, {{ problem.district }}, {{ problem.state }}</span>
+        <span class="problem-status">{{ problem.status }}</span>
     </div>
 
 </div>
+
+{% else %}
+
+<p style="text-align: center; margin-top: 25px;">
+    No problems have been reported yet.
+</p>
+
+{% endfor %}
+
 
 <p id="noResults" style="display: none; text-align: center; color: #64748b; margin-top: 25px;">
     No problems found. Try another search.

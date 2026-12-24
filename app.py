@@ -3,7 +3,7 @@ import uuid
 from werkzeug.utils import secure_filename
 from flask import Flask, render_template, request
 from werkzeug.exceptions import RequestEntityTooLarge
-from database import init_db, save_problem
+from database import init_db, save_problem, get_all_problems
 app = Flask(__name__)
 import os
 
@@ -69,7 +69,8 @@ def home():
 
 @app.route("/problems")
 def explore_problems():
-    return render_template("problems.html")  
+    problems = get_all_problems()
+    return render_template("problems.html", problems=problems)
 
 @app.route("/report", methods=["GET", "POST"])
 def report_problem():
